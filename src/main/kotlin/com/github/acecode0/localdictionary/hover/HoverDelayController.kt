@@ -8,8 +8,12 @@ interface HoverScheduler {
 
 class HoverDelayController(private val scheduler: HoverScheduler) {
     fun schedule(action: () -> Unit) {
-        scheduler.cancelAll()
+        cancel()
         scheduler.schedule(HOVER_DELAY_MILLIS, action)
+    }
+
+    fun cancel() {
+        scheduler.cancelAll()
     }
 
     private companion object {

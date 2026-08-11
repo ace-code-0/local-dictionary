@@ -24,7 +24,7 @@ class DictionaryDatabase(private val databasePath: Path) : AutoCloseable {
         ).use { statement ->
             statement.setString(1, word.lowercase())
             statement.executeQuery().use { results ->
-                if (results.next()) results.getString(1) else null
+                if (results.next()) results.getString(1).replace("\\n", "\n") else null
             }
         }
 

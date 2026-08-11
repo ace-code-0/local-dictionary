@@ -17,7 +17,13 @@ class DictionaryStatus {
     private var snapshot = DictionaryStatusSnapshot("Local Dictionary", "Local Dictionary", false)
 
     fun reportDefinition(word: String, translation: String) {
-        update(DictionaryStatusSnapshot("$word: $translation", "$word: $translation", false))
+        update(
+            DictionaryStatusSnapshot(
+                "$word: ${translation.replace("\n", " · ")}",
+                "$word: $translation",
+                false,
+            ),
+        )
     }
 
     fun reportMissing() {
