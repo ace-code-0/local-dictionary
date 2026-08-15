@@ -13,8 +13,10 @@ class LocalDictionaryStatusBarWidgetFactory : StatusBarWidgetFactory {
 
     override fun isAvailable(project: Project) = true
 
-    override fun createWidget(project: Project): StatusBarWidget =
-        LocalDictionaryStatusBarWidget(service<DictionaryStatus>())
+    override fun createWidget(project: Project): StatusBarWidget {
+        service<DictionaryStatusEditorService>()
+        return LocalDictionaryStatusBarWidget(service<DictionaryStatus>())
+    }
 
     override fun disposeWidget(widget: StatusBarWidget) {
         widget.dispose()

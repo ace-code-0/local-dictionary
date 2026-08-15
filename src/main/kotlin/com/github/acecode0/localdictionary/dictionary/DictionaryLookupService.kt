@@ -13,7 +13,15 @@ class DictionaryLookupService : Disposable {
             database.lookup(word)?.let { word to it }
         }
 
+    fun lookupResult(identifier: String): DictionaryLookupResult =
+        DictionaryLookupResult(identifier, lookupIdentifier(identifier))
+
     override fun dispose() {
         database.close()
     }
 }
+
+data class DictionaryLookupResult(
+    val identifier: String,
+    val definitions: List<Pair<String, String>>,
+)

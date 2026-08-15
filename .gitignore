@@ -4,3 +4,9 @@
 .intellijPlatform
 .kotlin
 build
+
+# Local Marketplace signing material and generated plugin metadata
+/chain.crt
+/private.pem
+/private_encrypted.pem
+/META-INF/

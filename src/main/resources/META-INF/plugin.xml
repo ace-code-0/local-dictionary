@@ -11,9 +11,14 @@
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <applicationService serviceImplementation="com.github.acecode0.localdictionary.hover.DictionaryHoverService" preload="true"/>
-        <applicationService serviceImplementation="com.github.acecode0.localdictionary.dictionary.DictionaryLookupService" preload="true"/>
-        <applicationService serviceImplementation="com.github.acecode0.localdictionary.status.DictionaryStatus" preload="true"/>
-        <statusBarWidgetFactory implementation="com.github.acecode0.localdictionary.status.LocalDictionaryStatusBarWidgetFactory"/>
+        <applicationService serviceImplementation="com.github.acecode0.localdictionary.dictionary.DictionaryLookupService"/>
+        <applicationService serviceImplementation="com.github.acecode0.localdictionary.status.DictionaryStatus"/>
+        <applicationService serviceImplementation="com.github.acecode0.localdictionary.status.DictionaryStatusEditorService"/>
+        <platform.backend.documentation.targetProvider implementation="com.github.acecode0.localdictionary.documentation.LocalDictionaryDocumentationTargetProvider"/>
+        <applicationService serviceImplementation="com.github.acecode0.localdictionary.documentation.DictionaryDocumentationSettings"/>
+        <statusBarWidgetFactory id="LocalDictionaryStatusBarWidget" implementation="com.github.acecode0.localdictionary.status.LocalDictionaryStatusBarWidgetFactory"/>
+    </extensions>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="tools" instance="com.github.acecode0.localdictionary.documentation.DictionaryDocumentationConfigurable"/>
     </extensions>
 </idea-plugin>
