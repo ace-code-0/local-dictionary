@@ -16,16 +16,22 @@ import com.intellij.openapi.editor.event.EditorFactoryEvent
 import com.intellij.openapi.editor.event.EditorFactoryListener
 import com.intellij.openapi.editor.event.SelectionEvent
 import com.intellij.openapi.editor.event.SelectionListener
+import com.intellij.util.Alarm
 import java.awt.event.FocusAdapter
 import java.awt.event.FocusEvent
 import java.util.concurrent.CancellationException
+import java.util.concurrent.atomic.AtomicLong
 
 @Service(Service.Level.APP)
 class DictionaryStatusEditorService : Disposable, CaretListener, SelectionListener, EditorFactoryListener {
+    private val refreshAlarm = Alarm(Alarm.ThreadToUse.SWING_THREAD, this)
+    private val latestRequest = AtomicLong()
     private val focusListener = object : FocusAdapter() {
         override fun focusGained(event: FocusEvent) = refresh(event.component as? javax.swing.JComponent)
 
         override fun focusLost(event: FocusEvent) {
+            latestRequest.incrementAndGet()
+            refreshAlarm.cancelAllRequests()
             service<DictionaryStatus>().clear()
         }
     }
@@ -58,41 +64,54 @@ class DictionaryStatusEditorService : Disposable, CaretListener, SelectionListen
     }
 
     private fun refresh(editor: Editor) {
-        ApplicationManager.getApplication().invokeLater {
+        val request = latestRequest.incrementAndGet()
+        refreshAlarm.cancelAllRequests()
+        refreshAlarm.addRequest({
             val settings = service<DictionaryDocumentationSettings>()
             if (!settings.statusBarEnabled) {
                 service<DictionaryStatus>().clear()
-                return@invokeLater
+                return@addRequest
             }
             if (!editor.contentComponent.isFocusOwner) {
                 if (EditorFactory.getInstance().allEditors.none { it.contentComponent.isFocusOwner }) {
                     service<DictionaryStatus>().clear()
                 }
-                return@invokeLater
+                return@addRequest
             }
             val selection = editor.selectionModel.selectedText
             val identifier = selection?.takeIf(IdentifierAtOffset::isIdentifier)
                 ?: IdentifierAtOffset.extract(editor.document.charsSequence, editor.caretModel.offset)
             if (identifier == null) {
                 service<DictionaryStatus>().clear()
-                return@invokeLater
+                return@addRequest
             }
-            try {
-                val result = service<DictionaryLookupService>().lookupResult(identifier)
-                if (result.definitions.isEmpty()) service<DictionaryStatus>().clear()
-                else service<DictionaryStatus>().reportDefinitions(result)
-            } catch (_: CancellationException) {
-                // IntelliJ cancels stale caret requests when a newer request supersedes them.
-            } catch (error: Exception) {
-                LOG.warn("Local Dictionary status lookup failed", error)
-                service<DictionaryStatus>().reportError(error)
+            ApplicationManager.getApplication().executeOnPooledThread {
+                try {
+                    if (request != latestRequest.get()) return@executeOnPooledThread
+                    val result = service<DictionaryLookupService>().lookupResult(identifier)
+                    ApplicationManager.getApplication().invokeLater {
+                        if (request != latestRequest.get()) return@invokeLater
+                        if (result.definitions.isEmpty()) service<DictionaryStatus>().clear()
+                        else service<DictionaryStatus>().reportDefinitions(result)
+                    }
+                } catch (_: CancellationException) {
+                    // IntelliJ cancels stale caret requests when a newer request supersedes them.
+                } catch (error: Exception) {
+                    ApplicationManager.getApplication().invokeLater {
+                        if (request == latestRequest.get()) {
+                            LOG.warn("Local Dictionary status lookup failed", error)
+                            service<DictionaryStatus>().reportError(error)
+                        }
+                    }
+                }
             }
-        }
+        }, REFRESH_DELAY_MILLIS)
     }
 
     override fun dispose() = Unit
 
     private companion object {
+        const val REFRESH_DELAY_MILLIS = 100
         val LOG = logger<DictionaryStatusEditorService>()
     }
 }
