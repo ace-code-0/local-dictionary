@@ -4,8 +4,8 @@
     <name>Local Dictionary</name>
     <vendor>ace-code-0</vendor>
     <description><![CDATA[
+        <p>Local Dictionary translates English identifiers into Chinese definitions with an offline ECDICT dictionary.</p>
         <p>当前仅支持将英文标识符翻译为中文释义；其他语义词典支持将在后续补充。</p>
-        <p>Look up English identifier words with an offline ECDICT dictionary.</p>
         <p>Definitions are shown after the pointer rests on camelCase, PascalCase, or snake_case identifiers.</p>
     ]]></description>
 

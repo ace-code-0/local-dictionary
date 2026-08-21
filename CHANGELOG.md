@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-08-21
+
+### Fixed
+
+- Make the Marketplace description start with Latin characters as required by the validator.
+
 ## [1.0.1] - 2026-08-21
 
 ### Added
@@ -31,5 +37,6 @@
 - Clear stale status bar results when the editor loses focus.
 
 [Unreleased]: https://github.com/ace-code-0/local-dictionary/compare/1.0.1...HEAD
+[1.0.2]: https://github.com/ace-code-0/local-dictionary/compare/1.0.1...1.0.2
 [1.0.1]: https://github.com/ace-code-0/local-dictionary/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/ace-code-0/local-dictionary/commits/1.0.0
