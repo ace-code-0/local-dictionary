@@ -36,7 +36,7 @@
 - Ignore cancelled IDE lookup jobs instead of reporting them as errors.
 - Clear stale status bar results when the editor loses focus.
 
-[Unreleased]: https://github.com/ace-code-0/local-dictionary/compare/1.0.1...HEAD
+[Unreleased]: https://github.com/ace-code-0/local-dictionary/compare/1.0.2...HEAD
 [1.0.2]: https://github.com/ace-code-0/local-dictionary/compare/1.0.1...1.0.2
 [1.0.1]: https://github.com/ace-code-0/local-dictionary/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/ace-code-0/local-dictionary/commits/1.0.0
