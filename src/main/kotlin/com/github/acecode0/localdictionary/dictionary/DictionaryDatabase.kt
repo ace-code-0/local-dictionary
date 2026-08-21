@@ -3,6 +3,7 @@ package com.github.acecode0.localdictionary.dictionary
 import com.intellij.openapi.application.PathManager
 import java.io.InputStream
 import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.DirectoryNotEmptyException
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
@@ -36,6 +37,16 @@ class DictionaryDatabase(private val databasePath: Path) : AutoCloseable {
         private const val RESOURCE_PATH = "/dictionary/ecdict.db"
 
         fun openBundled(): DictionaryDatabase = DictionaryDatabase(prepareBundledDatabase())
+
+        fun deleteBundledCache() {
+            val destination = Path.of(PathManager.getSystemPath(), "local-dictionary", "ecdict.db")
+            Files.deleteIfExists(destination)
+            try {
+                Files.deleteIfExists(destination.parent)
+            } catch (_: DirectoryNotEmptyException) {
+                // Keep the cache directory if another file was placed there.
+            }
+        }
 
         @Synchronized
         private fun prepareBundledDatabase(): Path {

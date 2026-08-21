@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-08-21
+
+### Added
+
+- Clarify that the current dictionary translates English identifiers to Chinese.
+- Remove the cached dictionary database when the plugin is uninstalled.
+
+### Fixed
+
+- Keep the plugin name as `Local Dictionary` until additional dictionary semantics are supported.
+
 ## [1.0.0] - 2026-08-15
 
 ### Added
@@ -19,5 +30,6 @@
 - Ignore cancelled IDE lookup jobs instead of reporting them as errors.
 - Clear stale status bar results when the editor loses focus.
 
-[Unreleased]: https://github.com/ace-code-0/local-dictionary/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/ace-code-0/local-dictionary/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/ace-code-0/local-dictionary/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/ace-code-0/local-dictionary/commits/1.0.0
