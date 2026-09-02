@@ -12,7 +12,9 @@ dependencies {
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
-        intellijIdea("2025.2.6.2")
+        val localIdePath = providers.gradleProperty("localIdePath").orNull
+            ?: error("Set localIdePath in your user Gradle properties to a local IntelliJ IDEA installation.")
+        local(localIdePath)
         testFramework(TestFrameworkType.Platform)
     }
 }
